@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.35](https://github.com/antmelekhin/ansible-role-gitlab-runner/compare/v3.1.34...v3.1.35) (2026-12-16)
+
+
+### Fixes
+
+* **version:** gitlab-runner updated to `19.6.2` release ([#83](https://github.com/antmelekhin/ansible-role-gitlab-runner/issues/83)) ([63d6747](https://github.com/antmelekhin/ansible-role-gitlab-runner/commit/63d674784227ed6f2a4e946aefce9c37ca7194b6))
+
 ## [3.1.34](https://github.com/antmelekhin/ansible-role-gitlab-runner/compare/v3.1.33...v3.1.34) (2026-12-01)
 
 
