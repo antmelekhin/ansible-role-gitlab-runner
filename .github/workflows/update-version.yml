@@ -7,17 +7,17 @@ on:
 
 jobs:
   update-version:
-    name: 'Update version'
-    runs-on: 'ubuntu-22.04'
+    uses: 'antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@main'
     permissions:
       contents: 'write'
       pull-requests: 'write'
-    steps:
-      - name: 'Checkout the codebase'
-        uses: 'actions/checkout@v4'
-
-      - name: 'Update version'
-        run: .github/scripts/update-version.sh
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+    with:
+      app_name: 'GitLab Runner'
+      json_url: 'https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-runner/releases'
+      json_version_keyname: 'tag_name'
+      json_changelog_keyname: 'description'
+      targets: |
+        defaults/main.yml=gitlab_runner_binary_version
+        meta/argument_specs.yml=argument_specs.main.options.gitlab_runner_binary_version.default
+    secrets:
+      GH_TOKEN: ${{ secrets.GH_TOKEN }}
